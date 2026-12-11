@@ -9,6 +9,7 @@
 
 <style>
 
+
 /* =========================================
    GLOBAL
 ========================================= */
@@ -175,6 +176,7 @@ button {
 }
 
 /* THREE INDEPENDENT COLUMNS */
+
 .gallery-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -191,7 +193,6 @@ button {
     padding: 0;
     overflow: visible;
 }
-
 
 /* NEVER CROP PHOTOS */
 
@@ -366,157 +367,6 @@ button {
 
 
 /* =========================================
-   TABLET
-========================================= */
-
-@media (min-width: 701px) and (max-width: 1024px) {
-
-    .gallery-section {
-        width: 82%;
-    }
-
-    .gallery-grid {
-        column-gap: 5%;
-    }
-
-}
-
-
-/* =========================================
-   MOBILE
-========================================= */
-
-@media (max-width: 700px) {
-
-    .gallery-section {
-        width: 86%;
-    }
-
-    .gallery-labels {
-        font-size: 11px;
-        margin-bottom: 22px;
-    }
-
-    .gallery-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 9%;
-    }
-
-    /* LEFT COLUMN */
-
-    .g1 {
-        grid-column: 1;
-        width: 100%;
-        margin-top: 10px;
-    }
-
-    .g2 {
-        grid-column: 2;
-        width: 85%;
-        margin: 65px auto 0;
-    }
-
-    .g3 {
-        grid-column: 1;
-        width: 85%;
-        margin: 55px auto 0;
-    }
-
-    .g4 {
-        grid-column: 2;
-        width: 100%;
-        margin-top: 45px;
-    }
-
-    .g5 {
-        grid-column: 1;
-        width: 100%;
-        margin-top: 65px;
-    }
-
-    .g6 {
-        grid-column: 2;
-        width: 90%;
-        margin: 55px auto 0;
-    }
-
-    .g7 {
-        grid-column: 1;
-        width: 75%;
-        margin: 55px auto 0;
-    }
-
-    .g8 {
-        grid-column: 2;
-        width: 100%;
-        margin-top: 55px;
-    }
-
-    /* EXTRA PHOTOS */
-
-    .g9 {
-        grid-column: 1;
-        width: 85%;
-        margin: 20px auto 0;
-    }
-
-    .g10 {
-        grid-column: 2;
-        width: 100%;
-        margin-top: 65px;
-    }
-
-    .g11 {
-        grid-column: 1;
-        width: 75%;
-        margin: 55px auto 0;
-    }
-
-    .g12 {
-        grid-column: 2;
-        width: 100%;
-        margin-top: 45px;
-    }
-
-    .g13 {
-        grid-column: 1;
-        width: 100%;
-        margin-top: 65px;
-    }
-
-    .g14 {
-        grid-column: 2;
-        width: 85%;
-        margin: 55px auto 0;
-    }
-
-    .g15 {
-        grid-column: 1;
-        width: 80%;
-        margin: 55px auto 0;
-    }
-
-    .g16 {
-        grid-column: 2;
-        width: 100%;
-        margin-top: 60px;
-    }
-
-    .gallery-controls {
-        padding-top: 25px;
-        font-size: 12px;
-    }
-}
-
-@media (max-width: 380px) {
-
-    .gallery-grid {
-        column-gap: 7%;
-    }
-
-}
-
-/* =========================================
    3. ABOUT
 ========================================= */
 
@@ -608,6 +458,7 @@ button {
 
     overflow: hidden;
 }
+
 
 /* =========================================
    RUNNING TEXT
@@ -733,7 +584,7 @@ button {
 }
 
 .contacts-text {
-    font-size: 14px;
+    font-size: 20px;
     line-height: 1.1;
 }
 
@@ -815,7 +666,96 @@ button {
 
 
 /* =========================================
-   TABLET ADAPTATION
+   FINAL GALLERY LAYOUT
+   ORIGINAL DESKTOP COMPOSITION
+========================================= */
+
+.gallery-section {
+    width: min(75%, 1050px);
+}
+
+.gallery-labels {
+    margin-bottom: 8px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr .85fr;
+    align-items: start;
+    column-gap: 5px;
+    row-gap: 0;
+}
+
+.gallery-column {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    min-width: 0;
+}
+
+.gallery-column .gallery-item,
+.gallery-column .gallery-item.g1,
+.gallery-column .gallery-item.g2,
+.gallery-column .gallery-item.g3,
+.gallery-column .gallery-item.g4,
+.gallery-column .gallery-item.g5,
+.gallery-column .gallery-item.g6,
+.gallery-column .gallery-item.g7,
+.gallery-column .gallery-item.g8,
+.gallery-column .gallery-item.g9,
+.gallery-column .gallery-item.g10,
+.gallery-column .gallery-item.g11,
+.gallery-column .gallery-item.g12,
+.gallery-column .gallery-item.g13,
+.gallery-column .gallery-item.g14,
+.gallery-column .gallery-item.g15,
+.gallery-column .gallery-item.g16 {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+}
+
+.gallery-column .gallery-item img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    transition: opacity .25s ease;
+}
+
+.gallery-column .gallery-item:hover img {
+    transform: none;
+    opacity: .88;
+}
+
+.extra-gallery {
+    display: none;
+    margin-top: 5px;
+}
+
+.extra-gallery.visible {
+    display: grid;
+    animation: galleryAppear .45s ease both;
+}
+
+.gallery-controls {
+    padding-top: 22px;
+}
+
+
+/* =========================================
+   RESPONSIVE ADAPTATION
+========================================= */
+
+
+/* =========================================
+   TABLET: 701px–1024px
 ========================================= */
 
 @media (min-width: 701px) and (max-width: 1024px) {
@@ -829,17 +769,22 @@ button {
     }
 
     .header-title {
-        font-size: clamp(55px, 9vw, 85px);
         top: 23px;
+        font-size: clamp(55px, 9vw, 85px);
     }
 
     .hero {
         height: 430px;
     }
 
+    .gallery-section {
+        width: 82%;
+    }
+
     .gallery-grid {
-        grid-auto-rows: 30px;
-        gap: 7px;
+        grid-template-columns: 1.1fr .9fr .9fr;
+        column-gap: 5px;
+        row-gap: 0;
     }
 
     .about-image {
@@ -855,15 +800,11 @@ button {
         font-size: clamp(27px, 4vw, 39px);
     }
 
-    .photo-track img {
-        height: auto;
-    }
-
 }
 
 
 /* =========================================
-   MOBILE ADAPTATION
+   MOBILE: UP TO 700px
 ========================================= */
 
 @media (max-width: 700px) {
@@ -872,7 +813,7 @@ button {
         --page-width: 86%;
     }
 
-    /* HERO */
+    /* HEADER */
 
     .header {
         height: 48px;
@@ -882,17 +823,17 @@ button {
         top: 6px;
         left: 12%;
         right: 12%;
-
         font-size: 10px;
     }
 
     .header-title {
         top: 20px;
-
         font-size: clamp(33px, 9.5vw, 65px);
-
         letter-spacing: -.065em;
     }
+
+
+    /* HERO */
 
     .hero {
         height: clamp(230px, 58vw, 380px);
@@ -920,106 +861,82 @@ button {
 
     /* GALLERY */
 
+    .gallery-section {
+        width: 86%;
+    }
+
     .gallery-labels {
         font-size: 11px;
-        margin-bottom: 7px;
+        margin-bottom: 12px;
     }
 
     .gallery-grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-
-        grid-auto-rows: 25px;
-
-        gap: 5px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: auto;
+        grid-auto-flow: row;
+        align-items: start;
+        column-gap: 7px;
+        row-gap: 7px;
     }
 
-    /*
-       Mobile collage:
-       different sizes, no image cropping.
-    */
-
-    .g1 {
-        grid-column: 1 / 4;
-        grid-row: span 8;
+    .gallery-column {
+        display: contents;
     }
 
-    .g2 {
-        grid-column: 4 / 7;
-        grid-row: span 5;
+    .gallery-grid .gallery-item {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        align-self: start;
+        overflow: visible;
     }
 
-    .g3 {
-        grid-column: 4 / 7;
-        grid-row: span 5;
+    .gallery-grid .gallery-item img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
+        transform: none;
     }
 
-    .g4 {
-        grid-column: 1 / 4;
-        grid-row: span 5;
-    }
+    /* CANCEL DESKTOP PHOTO OFFSETS */
 
-    .g5 {
-        grid-column: 4 / 7;
-        grid-row: span 7;
-    }
-
-    .g6 {
-        grid-column: 1 / 4;
-        grid-row: span 8;
-    }
-
-    .g7 {
-        grid-column: 4 / 7;
-        grid-row: span 6;
-    }
-
-    .g8 {
-        grid-column: 1 / 4;
-        grid-row: span 6;
-    }
-
-    .g9 {
-        grid-column: 4 / 7;
-        grid-row: span 7;
-    }
-
-    .g10 {
-        grid-column: 1 / 4;
-        grid-row: span 6;
-    }
-
-    .g11 {
-        grid-column: 4 / 7;
-        grid-row: span 5;
-    }
-
-    .g12 {
-        grid-column: 1 / 5;
-        grid-row: span 8;
-    }
-
-    .g13 {
-        grid-column: 5 / 7;
-        grid-row: span 7;
-    }
-
-    .g14 {
-        grid-column: 1 / 4;
-        grid-row: span 6;
-    }
-
-    .g15 {
-        grid-column: 4 / 7;
-        grid-row: span 8;
-    }
-
-    .g16 {
-        grid-column: 1 / 5;
-        grid-row: span 7;
+    .gallery-grid .g1,
+    .gallery-grid .g2,
+    .gallery-grid .g3,
+    .gallery-grid .g4,
+    .gallery-grid .g5,
+    .gallery-grid .g6,
+    .gallery-grid .g7,
+    .gallery-grid .g8,
+    .gallery-grid .g9,
+    .gallery-grid .g10,
+    .gallery-grid .g11,
+    .gallery-grid .g12,
+    .gallery-grid .g13,
+    .gallery-grid .g14,
+    .gallery-grid .g15,
+    .gallery-grid .g16 {
+        grid-column: auto;
+        grid-row: auto;
+        order: initial;
+        width: 100%;
+        margin: 0;
     }
 
     .extra-gallery {
-        margin-top: 5px;
+        display: none;
+        margin-top: 7px;
+    }
+
+    .extra-gallery.visible {
+        display: grid;
+        animation: galleryAppear .45s ease both;
     }
 
     .gallery-controls {
@@ -1048,7 +965,6 @@ button {
     .about-image {
         width: 80%;
         height: clamp(210px, 65vw, 320px);
-
         margin-top: 15px;
     }
 
@@ -1069,7 +985,6 @@ button {
     .moving-heading {
         font-size: clamp(23px, 5.7vw, 37px);
         letter-spacing: -.045em;
-
         margin-bottom: 25px;
     }
 
@@ -1077,33 +992,22 @@ button {
         grid-template-columns: minmax(0, 1fr)
                              minmax(0, 1.5fr)
                              minmax(0, 1fr);
-
         gap: 7px;
-
         height: clamp(430px, 115vw, 620px);
     }
 
     .text-track span {
         font-size: clamp(18px, 5.2vw, 29px);
-
         line-height: 1.12;
-
         letter-spacing: -.04em;
-
         padding-bottom: 35px;
     }
 
     .photo-track img {
         width: 100%;
         height: auto;
-
         object-fit: contain;
     }
-
-    /*
-       Animation stays active on mobile too.
-       No hover pause.
-    */
 
 
     /* CONTACTS */
@@ -1116,12 +1020,11 @@ button {
     .contacts-title {
         font-size: clamp(43px, 11vw, 62px);
         letter-spacing: -.055em;
-
         margin-bottom: 22px;
     }
 
     .contacts-text {
-        font-size: 10px;
+        font-size: 10ъъpx;
         line-height: 1.15;
     }
 
@@ -1161,7 +1064,7 @@ button {
 
 
 /* =========================================
-   SMALL PHONES
+   SMALL PHONES: UP TO 380px
 ========================================= */
 
 @media (max-width: 380px) {
@@ -1179,9 +1082,23 @@ button {
         height: 225px;
     }
 
+    .gallery-section {
+        width: 90%;
+    }
+
     .gallery-grid {
-        grid-auto-rows: 21px;
-        gap: 4px;
+        column-gap: 5px;
+        row-gap: 5px;
+    }
+
+    .gallery-labels {
+        font-size: 10px;
+    }
+
+    .gallery-controls {
+        padding-top: 17px;
+        gap: 24px;
+        font-size: 11px;
     }
 
     .moving-heading {
@@ -1199,7 +1116,7 @@ button {
     }
 
     .contacts-text {
-        font-size: 9px;
+        font-size: 14px;
     }
 
 }
@@ -1247,110 +1164,95 @@ button {
 
 }
 
+/* =========================================
+   HERO BANNER — FLOATING TYPOGRAPHY
+========================================= */
 
-/* FINAL GALLERY LAYOUT: compact collage, no cropping */
-.gallery-section { width: min(75%, 1050px); }
-.gallery-labels { margin-bottom: 8px; }
-
-.gallery-grid {
-    display: grid;
-    grid-template-columns: 1.15fr .85fr .85fr;
-    align-items: start;
-    column-gap: 5px;
-    row-gap: 0;
-}
-
-.gallery-column {
+.hero-caption {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    gap: 5px;
-    min-width: 0;
-}
-
-.gallery-column .gallery-item,
-.gallery-column .gallery-item.g1, .gallery-column .gallery-item.g2,
-.gallery-column .gallery-item.g3, .gallery-column .gallery-item.g4,
-.gallery-column .gallery-item.g5, .gallery-column .gallery-item.g6,
-.gallery-column .gallery-item.g7, .gallery-column .gallery-item.g8,
-.gallery-column .gallery-item.g9, .gallery-column .gallery-item.g10,
-.gallery-column .gallery-item.g11, .gallery-column .gallery-item.g12,
-.gallery-column .gallery-item.g13, .gallery-column .gallery-item.g14,
-.gallery-column .gallery-item.g15, .gallery-column .gallery-item.g16 {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    height: auto;
-    margin: 0;
-    padding: 0;
+    align-items: center;
+    gap: 2px;
     overflow: visible;
 }
 
-.gallery-column .gallery-item img {
+.hero-caption span {
     display: block;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-    transition: opacity .25s ease;
+    will-change: transform;
 }
 
-.gallery-column .gallery-item:hover img {
-    transform: none;
-    opacity: .88;
+/* Каждая строка движется по своей траектории */
+
+.hero-caption span:nth-child(1) {
+    animation: textFloatOne 8s ease-in-out infinite;
 }
 
-.extra-gallery { display: none; margin-top: 5px; }
-.extra-gallery.visible {
-    display: grid;
-    animation: galleryAppear .45s ease both;
+.hero-caption span:nth-child(2) {
+    animation: textFloatTwo 9s ease-in-out infinite;
 }
-.gallery-controls { padding-top: 22px; }
 
-@media (min-width: 701px) and (max-width: 1024px) {
-    .gallery-section { width: 82%; }
-    .gallery-grid {
-        grid-template-columns: 1.1fr .9fr .9fr;
-        column-gap: 5px;
+.hero-caption span:nth-child(3) {
+    animation: textFloatThree 7.5s ease-in-out infinite;
+}
+
+.hero-caption span:nth-child(4) {
+    animation: textFloatFour 8.5s ease-in-out infinite;
+}
+
+@keyframes textFloatOne {
+    0%, 100% {
+        transform: translate3d(-12px, 0, 0) rotate(-1deg);
+    }
+    50% {
+        transform: translate3d(12px, -7px, 0) rotate(1deg);
     }
 }
+
+@keyframes textFloatTwo {
+    0%, 100% {
+        transform: translate3d(10px, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(-14px, 5px, 0) scale(1.035);
+    }
+}
+
+@keyframes textFloatThree {
+    0%, 100% {
+        transform: translate3d(-8px, 0, 0) skewX(0deg);
+    }
+    50% {
+        transform: translate3d(15px, -5px, 0) skewX(-2deg);
+    }
+}
+
+@keyframes textFloatFour {
+    0%, 100% {
+        transform: translate3d(12px, 0, 0) rotate(1deg);
+    }
+    50% {
+        transform: translate3d(-10px, 7px, 0) rotate(-1deg);
+    }
+}
+
+/* На телефонах движение немного спокойнее */
 
 @media (max-width: 700px) {
-    .gallery-section { width: 86%; }
-    .gallery-labels { margin-bottom: 7px; font-size: 11px; }
-    .gallery-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 5px;
-        row-gap: 0;
+    .hero-caption {
+        gap: 1px;
     }
-    .gallery-column { display: contents; }
-    .gallery-grid .gallery-item {
-        width: 100%;
-        margin: 0;
-        align-self: start;
+
+    .hero-caption span {
+        animation-duration: 10s !important;
     }
-    .gallery-grid .g1  { order: 1; }
-    .gallery-grid .g2  { order: 2; }
-    .gallery-grid .g3  { order: 3; }
-    .gallery-grid .g4  { order: 4; }
-    .gallery-grid .g5  { order: 5; }
-    .gallery-grid .g6  { order: 6; }
-    .gallery-grid .g7  { order: 7; }
-    .gallery-grid .g8  { order: 8; }
-    .gallery-grid .g9  { order: 1; }
-    .gallery-grid .g10 { order: 2; }
-    .gallery-grid .g11 { order: 3; }
-    .gallery-grid .g12 { order: 4; }
-    .gallery-grid .g13 { order: 5; }
-    .gallery-grid .g14 { order: 6; }
-    .gallery-grid .g15 { order: 7; }
-    .gallery-grid .g16 { order: 8; }
-    .extra-gallery { margin-top: 5px; }
-    .gallery-controls { padding-top: 18px; gap: 25px; font-size: 12px; }
 }
 
-@media (max-width: 380px) {
-    .gallery-grid { column-gap: 4px; }
+/* Учитываем настройки уменьшения движения */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-caption span {
+        animation: none !important;
+    }
 }
 
 </style>
@@ -1379,13 +1281,12 @@ button {
 <section class="hero">
 
     <img src="assets/hero.jpg" alt="Photography">
-
-    <div class="hero-caption">
-        perhaps you've<br>
-        managed to find<br>
-        YOURSELF in some<br>
-        OBJECT?
-    </div>
+<div class="hero-caption">
+    <span>perhaps you've</span>
+    <span>managed to find</span>
+    <span>YOURSELF in some</span>
+    <span>OBJECT?</span>
+</div>
 
 </section>
 
@@ -1414,18 +1315,19 @@ button {
 
     <div class="gallery-grid">
         <div class="gallery-column column-left">
-            <div class="gallery-item g1"><img src="assets/p1.jpg" alt="Photograph 1" loading="lazy"></div>
-            <div class="gallery-item g4"><img src="assets/p4.jpg" alt="Photograph 4" loading="lazy"></div>
-            <div class="gallery-item g6"><img src="assets/p6.jpg" alt="Photograph 6" loading="lazy"></div>
+            <div class="gallery-item g1"><img src="assets/2231231.jpg" alt="Photograph 1" loading="lazy"></div>
+            <div class="gallery-item g4"><img src="assets/3eva3xY7Mkb1D0AL9XF8T1gBcX70BnAEVilL0ZaTjCDNLXrxgqcTiZGe42PpyEf6GIudKFt2VxugbAYrxt7rDBDa.jpg" alt="Photograph 4" loading="lazy"></div>
+            
         </div>
         <div class="gallery-column column-center">
-            <div class="gallery-item g2"><img src="assets/p2.jpg" alt="Photograph 2" loading="lazy"></div>
-            <div class="gallery-item g5"><img src="assets/p5.jpg" alt="Photograph 5" loading="lazy"></div>
-            <div class="gallery-item g7"><img src="assets/p7.jpg" alt="Photograph 7" loading="lazy"></div>
+            <div class="gallery-item g2"><img src="assets/DSC06671.jpg" alt="Photograph 2" loading="lazy"></div>
+            <div class="gallery-item g5"><img src="assets/DSC07584.jpg" alt="Photograph 5" loading="lazy"></div>
+            <div class="gallery-item g7"><img src="assets/DSC07615.png" alt="Photograph 7" loading="lazy"></div>
         </div>
         <div class="gallery-column column-right">
-            <div class="gallery-item g3"><img src="assets/p3.jpg" alt="Photograph 3" loading="lazy"></div>
-            <div class="gallery-item g8"><img src="assets/p8.jpg" alt="Photograph 8" loading="lazy"></div>
+            <div class="gallery-item g3"><img src="assets/DSC07636.jpg" alt="Photograph 3" loading="lazy"></div>
+            <div class="gallery-item g8"><img src="assets/DSC07643.jpg" alt="Photograph 8" loading="lazy"></div>
+             <div class="gallery-item g3"><img src="assets/DSC07636.jpg" alt="Photograph 3" loading="lazy"></div>
         </div>
     </div>
 
@@ -1433,18 +1335,19 @@ button {
 
     <div class="gallery-grid extra-gallery" id="extraGallery">
         <div class="gallery-column column-left">
-            <div class="gallery-item g9"><img src="assets/p9.jpg" alt="Photograph 9" loading="lazy"></div>
-            <div class="gallery-item g12"><img src="assets/p12.jpg" alt="Photograph 12" loading="lazy"></div>
-            <div class="gallery-item g15"><img src="assets/p15.jpg" alt="Photograph 15" loading="lazy"></div>
+            <div class="gallery-item g9"><img src="assets/DSCF0230.jpg" alt="Photograph 9" loading="lazy"></div>
+            <div class="gallery-item g12"><img src="assets/DSCF0268.jpg" alt="Photograph 12" loading="lazy"></div>
+            
         </div>
         <div class="gallery-column column-center">
-            <div class="gallery-item g10"><img src="assets/p10.jpg" alt="Photograph 10" loading="lazy"></div>
-            <div class="gallery-item g13"><img src="assets/p13.jpg" alt="Photograph 13" loading="lazy"></div>
-            <div class="gallery-item g16"><img src="assets/p16.jpg" alt="Photograph 16" loading="lazy"></div>
+            <div class="gallery-item g10"><img src="assets/DSCF0592.png" alt="Photograph 10" loading="lazy"></div>
+            <div class="gallery-item g13"><img src="assets/DSCF0654.jpg" alt="Photograph 13" loading="lazy"></div>
+            <div class="gallery-item g16"><img src="assets/DSCF0790.jpg" alt="Photograph 16" loading="lazy"></div>
         </div>
         <div class="gallery-column column-right">
-            <div class="gallery-item g11"><img src="assets/p11.jpg" alt="Photograph 11" loading="lazy"></div>
-            <div class="gallery-item g14"><img src="assets/p14.jpg" alt="Photograph 14" loading="lazy"></div>
+            <div class="gallery-item g11"><img src="assets/DSCF0960.png" alt="Photograph 11" loading="lazy"></div>
+            <div class="gallery-item g14"><img src="assets/MT3_2422.jpg" alt="Photograph 14" loading="lazy"></div>
+             <div class="gallery-item g3"><img src="assets/DSC07636.jpg" alt="Photograph 3" loading="lazy"></div>
         </div>
     </div>
 
@@ -1567,17 +1470,25 @@ button {
 
             <div class="photo-track">
 
-                <img src="assets/p2.jpg" alt="">
-                <img src="assets/p5.jpg" alt="">
-                <img src="assets/p7.jpg" alt="">
-                <img src="assets/p1.jpg" alt="">
+                <img src="assets/2231231.jpg" alt="">
+                <img src="assets/3eva3xY7Mkb1D0AL9XF8T1gBcX70BnAEVilL0ZaTjCDNLXrxgqcTiZGe42PpyEf6GIudKFt2VxugbAYrxt7rDBDa.jpg" alt="">
+                <img src="assets/DSC06668.jpg" alt="">
+                <img src="assets/DSC06671.jpg" alt="">
+                <img src="assets/DSC07584.jpg" alt="">
+                <img src="assets/DSC07615.png" alt="">
+                <img src="assets/DSC07636.jpg" alt="">
+                <img src="assets/DSC07636.jpg" alt="">
 
                 <!-- DUPLICATED FOR INFINITE MOVEMENT -->
 
-                <img src="assets/p2.jpg" alt="">
-                <img src="assets/p5.jpg" alt="">
-                <img src="assets/p7.jpg" alt="">
-                <img src="assets/p1.jpg" alt="">
+                <img src="assets/2231231.jpg" alt="">
+                <img src="assets/3eva3xY7Mkb1D0AL9XF8T1gBcX70BnAEVilL0ZaTjCDNLXrxgqcTiZGe42PpyEf6GIudKFt2VxugbAYrxt7rDBDa.jpg" alt="">
+                <img src="assets/DSC06668.jpg" alt="">
+                <img src="assets/DSC06671.jpg" alt="">
+                <img src="assets/DSC07584.jpg" alt="">
+                <img src="assets/DSC07615.png" alt="">
+                <img src="assets/DSC07636.jpg" alt="">
+                <img src="assets/DSC07636.jpg" alt="">
 
             </div>
 
