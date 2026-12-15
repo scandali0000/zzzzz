@@ -1,1863 +1,419 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<title>FALIBOWSKIY — Photographer</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="style.css">
 
-<style>
+    <title>FALIBOVSKIY — Photographer</title>
 
 
-/* =========================================
-   GLOBAL
-========================================= */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 20px;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #fff;
-    color: #080808;
-    overflow-x: hidden;
-}
-
-img {
-    display: block;
-    max-width: 100%;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-button {
-    font-family: inherit;
-}
-
-:root {
-    --page-width: 75%;
-    --max-width: 1050px;
-}
-
-
-/* =========================================
-   1. HERO
-========================================= */
-
-.header {
-    height: 65px;
-    position: relative;
-    z-index: 5;
-    background: #fff;
-}
-
-.header-nav {
-    position: absolute;
-    top: 8px;
-    left: 12.5%;
-    right: 12.5%;
-
-    display: flex;
-    justify-content: space-between;
-
-    font-size: 13px;
-    text-transform: lowercase;
-}
-
-.header-nav a {
-    transition: opacity .3s;
-}
-
-.header-nav a:hover {
-    opacity: .45;
-}
-
-/* TITLE OVER HERO */
-
-.header-title {
-    position: absolute;
-    top: 25px;
-    left: 50%;
-    transform: translateX(-50%);
-
-    z-index: 10;
-
-    font-size: clamp(42px, 8.5vw, 100px);
-    font-weight: 400;
-    letter-spacing: -.065em;
-    line-height: 1;
-
-    white-space: nowrap;
-    pointer-events: none;
-}
-
-/* HERO IMAGE */
-
-.hero {
-    position: relative;
-    width: 100%;
-    height: clamp(300px, 48vw, 570px);
-    overflow: hidden;
-    background: #f4f4f4;
-}
-
-.hero > img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
-
-.hero-caption {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-
-    text-align: center;
-    font-size: clamp(11px, 1.2vw, 16px);
-    line-height: 1.05;
-
-    width: 90%;
-}
-
-/* SHOW MORE */
-
-.show-more {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    padding: 28px 0 24px;
-
-    font-size: 14px;
-    gap: 5px;
-}
-
-.show-more span {
-    font-size: 25px;
-    line-height: 1;
-}
-
-
-/* =========================================
-   2. GALLERY
-   FIND / YOURSELF
-========================================= */
-
-/* =========================================
-   GALLERY — FREE COLLAGE
-========================================= */
-
-.gallery-section {
-    width: 75%;
-    max-width: 1050px;
-    margin: 0 auto;
-    scroll-margin-top: 20px;
-}
-
-.gallery-labels {
-    display: flex;
-    justify-content: space-between;
-    font-size: 15px;
-    margin-bottom: 30px;
-}
-
-/* THREE INDEPENDENT COLUMNS */
-
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
-    column-gap: 0,5%;
-    row-gap: 12px;
-}
-
-.gallery-item {
-    width: 100%;
-    min-width: 0;
-    height: auto;
-    margin: 0;
-    padding: 0;
-    overflow: visible;
-}
-
-/* NEVER CROP PHOTOS */
-
-.gallery-item img {
-    display: block;
-
-    width: 100%;
-    height: auto;
-
-    max-width: 100%;
-    object-fit: contain;
-
-    transition: transform .5s ease;
-}
-
-.gallery-item:hover img {
-    transform: scale(1.025);
-}
-
-/* FIRST COLUMN */
-
-.g1 {
-    grid-column: 1;
-    width: 100%;
-    margin-top: 20px;
-}
-
-.g4 {
-    grid-column: 1;
-    width: 75%;
-    margin: 75px auto 0;
-}
-
-.g6 {
-    grid-column: 1;
-    width: 90%;
-    margin: 65px auto 0;
-}
-
-/* SECOND COLUMN */
-
-.g2 {
-    grid-column: 2;
-    width: 75%;
-    margin: 90px auto 0;
-}
-
-.g5 {
-    grid-column: 2;
-    width: 100%;
-    margin-top: 65px;
-}
-
-.g7 {
-    grid-column: 2;
-    width: 65%;
-    margin: 65px auto 0;
-}
-
-/* THIRD COLUMN */
-
-.g3 {
-    grid-column: 3;
-    width: 100%;
-    margin-top: 15px;
-}
-
-.g8 {
-    grid-column: 3;
-    width: 78%;
-    margin: 85px auto 0;
-}
-
-/* EXTRA PHOTOS */
-
-.extra-gallery {
-    display: none;
-    margin-top: 0;
-}
-
-.extra-gallery.visible {
-    display: grid;
-    animation: galleryAppear .6s ease;
-}
-
-@keyframes galleryAppear {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* FOURTH ROW OF PHOTOS */
-
-.g9 {
-    grid-column: 1;
-    width: 85%;
-    margin: 20px auto 0;
-}
-
-.g10 {
-    grid-column: 2;
-    width: 100%;
-    margin-top: 90px;
-}
-
-.g11 {
-    grid-column: 3;
-    width: 65%;
-    margin: 30px auto 0;
-}
-
-.g12 {
-    grid-column: 1;
-    width: 100%;
-    margin-top: 80px;
-}
-
-.g13 {
-    grid-column: 2;
-    width: 75%;
-    margin: 65px auto 0;
-}
-
-.g14 {
-    grid-column: 3;
-    width: 100%;
-    margin-top: 75px;
-}
-
-.g15 {
-    grid-column: 1;
-    width: 70%;
-    margin: 70px auto 0;
-}
-
-.g16 {
-    grid-column: 2;
-    width: 100%;
-    margin-top: 80px;
-}
-
-/* CONTROLS */
-
-.gallery-controls {
-    display: flex;
-    justify-content: center;
-    gap: 35px;
-    padding: 35px 0 0;
-    font-size: 15px;
-}
-
-.gallery-controls button {
-    background: none;
-    border: none;
-    font-size: inherit;
-    cursor: pointer;
-}
-
-.gallery-controls button:hover {
-    opacity: .45;
-}
-
-.gallery-controls button[hidden] {
-    display: none;
-}
-
-
-/* =========================================
-   3. ABOUT
-========================================= */
-
-.about {
-    width: var(--page-width);
-    max-width: var(--max-width);
-
-    margin: 75px auto 0;
-}
-
-.section-title {
-    font-size: clamp(48px, 9vw, 100px);
-    font-weight: 400;
-
-    letter-spacing: -.055em;
-    line-height: 1;
-}
-
-.about-intro {
-    margin-top: 35px;
-
-    font-size: 20px;
-    line-height: 1.05;
-}
-
-.about-image {
-    width: 60%;
-    height: 470px;
-
-    margin: 20px auto 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    cursor: pointer;
-}
-
-.about-image img {
-    width: 100%;
-    height: 100%;
-
-    object-fit: contain;
-}
-
-.about-question {
-    width: 70%;
-    margin-left: auto;
-    margin-top: -5px;
-
-    text-align: right;
-
-    font-size: 20px;
-    line-height: 1.05;
-}
-
-
-/* =========================================
-   4. YOU ONLY SEE WHAT YOU SEE
-========================================= */
-
-.moving-section {
-    width: var(--page-width);
-    max-width: var(--max-width);
-
-    margin: 105px auto 100px;
-}
-
-.moving-heading {
-    font-size: clamp(28px, 5vw, 54px);
-    font-weight: 400;
-
-    letter-spacing: -.04em;
-    line-height: 1.05;
-
-    margin-bottom: 45px;
-}
-
-/* THREE COLUMNS */
-
-.moving-layout {
-    display: grid;
-
-    grid-template-columns: 1fr 1.5fr 1fr;
-
-    gap: 22px;
-
-    height: 850px;
-
-    overflow: hidden;
-}
-
-
-/* =========================================
-   RUNNING TEXT
-========================================= */
-
-.text-window {
-    position: relative;
-    height: 100%;
-    overflow: hidden;
-    min-width: 0;
-}
-
-.text-track {
-    display: flex;
-    flex-direction: column;
-
-    animation: textDown 18s linear infinite;
-
-    will-change: transform;
-}
-
-.text-track span {
-    display: block;
-    flex-shrink: 0;
-
-    font-size: clamp(24px, 4vw, 49px);
-    font-weight: 500;
-
-    line-height: 1.12;
-    letter-spacing: -.035em;
-
-    padding-bottom: 60px;
-
-    overflow-wrap: anywhere;
-}
-
-.text-window.right .text-track {
-    text-align: right;
-}
-
-/* CONTINUOUS DOWNWARD MOVEMENT */
-
-@keyframes textDown {
-    from {
-        transform: translateY(-50%);
-    }
-
-    to {
-        transform: translateY(0);
-    }
-}
-
-
-/* =========================================
-   RUNNING PHOTOS
-========================================= */
-
-.photo-window {
-    position: relative;
-
-    height: 100%;
-    min-width: 0;
-
-    overflow: hidden;
-}
-
-.photo-track {
-    display: flex;
-    flex-direction: column;
-
-    animation: photosDown 24s linear infinite;
-
-    will-change: transform;
-}
-
-.photo-track img {
-    width: 100%;
-    height: auto;
-
-    flex-shrink: 0;
-
-    object-fit: contain;
-
-    cursor: pointer;
-}
-
-/*
-   No hover pause.
-   The animation always continues.
-*/
-
-@keyframes photosDown {
-    from {
-        transform: translateY(-50%);
-    }
-
-    to {
-        transform: translateY(0);
-    }
-}
-
-
-/* =========================================
-   5. CONTACTS
-========================================= */
-
-.contacts {
-    width: var(--page-width);
-    max-width: var(--max-width);
-
-    margin: 100px auto 0;
-
-    padding-bottom: 100px;
-}
-
-.contacts-title {
-    font-size: clamp(48px, 9vw, 100px);
-    font-weight: 400;
-
-    letter-spacing: -.055em;
-
-    margin-bottom: 35px;
-}
-
-.contacts-text {
-    font-size: 20px;
-    line-height: 1.1;
-}
-
-.contacts-text p {
-    margin-bottom: 20px;
-}
-
-
-/* =========================================
-   FULLSCREEN IMAGE VIEWER
-========================================= */
-
-.viewer {
-    position: fixed;
-    inset: 0;
-
-    z-index: 1000;
-
-    background: rgba(0,0,0,.96);
-
-    display: none;
-    justify-content: center;
-    align-items: center;
-
-    padding: 45px;
-}
-
-.viewer.active {
-    display: flex;
-}
-
-.viewer img {
-    max-width: 95%;
-    max-height: 90%;
-
-    width: auto;
-    height: auto;
-
-    object-fit: contain;
-}
-
-.viewer-close,
-.viewer-prev,
-.viewer-next {
-    position: absolute;
-
-    color: #fff;
-    background: none;
-    border: none;
-
-    cursor: pointer;
-
-    font-size: 38px;
-    font-weight: 300;
-
-    padding: 10px;
-}
-
-.viewer-close {
-    top: 15px;
-    right: 25px;
-}
-
-.viewer-prev {
-    left: 20px;
-}
-
-.viewer-next {
-    right: 20px;
-}
-
-.viewer-counter {
-    position: absolute;
-    bottom: 20px;
-
-    color: white;
-    font-size: 13px;
-}
-
-
-/* =========================================
-   FINAL GALLERY LAYOUT
-   ORIGINAL DESKTOP COMPOSITION
-========================================= */
-
-.gallery-section {
-    width: min(75%, 1050px);
-}
-
-.gallery-labels {
-    margin-bottom: 8px;
-}
-
-.gallery-grid {
-    display: grid;
-    grid-template-columns: 1.15fr .85fr .85fr;
-    align-items: start;
-    column-gap: 5px;
-    row-gap: 0;
-}
-
-.gallery-column {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 5px;
-    min-width: 0;
-}
-
-.gallery-column .gallery-item,
-.gallery-column .gallery-item.g1,
-.gallery-column .gallery-item.g2,
-.gallery-column .gallery-item.g3,
-.gallery-column .gallery-item.g4,
-.gallery-column .gallery-item.g5,
-.gallery-column .gallery-item.g6,
-.gallery-column .gallery-item.g7,
-.gallery-column .gallery-item.g8,
-.gallery-column .gallery-item.g9,
-.gallery-column .gallery-item.g10,
-.gallery-column .gallery-item.g11,
-.gallery-column .gallery-item.g12,
-.gallery-column .gallery-item.g13,
-.gallery-column .gallery-item.g14,
-.gallery-column .gallery-item.g15,
-.gallery-column .gallery-item.g16 {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    height: auto;
-    margin: 0;
-    padding: 0;
-    overflow: visible;
-}
-
-.gallery-column .gallery-item img {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-    transition: opacity .25s ease;
-}
-
-.gallery-column .gallery-item:hover img {
-    transform: none;
-    opacity: .88;
-}
-
-.extra-gallery {
-    display: none;
-    margin-top: 5px;
-}
-
-.extra-gallery.visible {
-    display: grid;
-    animation: galleryAppear .45s ease both;
-}
-
-.gallery-controls {
-    padding-top: 22px;
-}
-
-
-/* =========================================
-   RESPONSIVE ADAPTATION
-========================================= */
-
-
-/* =========================================
-   TABLET: 701px–1024px
-========================================= */
-
-@media (min-width: 701px) and (max-width: 1024px) {
-
-    :root {
-        --page-width: 82%;
-    }
-
-    .header {
-        height: 58px;
-    }
-
-    .header-title {
-        top: 23px;
-        font-size: clamp(55px, 9vw, 85px);
-    }
-
-    .hero {
-        height: 430px;
-    }
-
-    .gallery-section {
-        width: 82%;
-    }
-
-    .gallery-grid {
-        grid-template-columns: 1.1fr .9fr .9fr;
-        column-gap: 5px;
-        row-gap: 0;
-    }
-
-    .about-image {
-        height: 380px;
-    }
-
-    .moving-layout {
-        height: 650px;
-        gap: 15px;
-    }
-
-    .text-track span {
-        font-size: clamp(27px, 4vw, 39px);
-    }
-
-}
-
-
-/* =========================================
-   MOBILE: UP TO 700px
-========================================= */
-
-@media (max-width: 700px) {
-
-    :root {
-        --page-width: 86%;
-    }
-
-    /* HEADER */
-
-    .header {
-        height: 48px;
-    }
-
-    .header-nav {
-        top: 6px;
-        left: 12%;
-        right: 12%;
-        font-size: 10px;
-    }
-
-    .header-title {
-        top: 20px;
-        font-size: clamp(33px, 9.5vw, 65px);
-        letter-spacing: -.065em;
-    }
-
-
-    /* HERO */
-
-    .hero {
-        height: clamp(230px, 58vw, 380px);
-    }
-
-    .hero > img {
-        object-position: center;
-    }
-
-    .hero-caption {
-        top: 48%;
-        font-size: 10px;
-    }
-
-    .show-more {
-        padding: 17px 0 16px;
-        font-size: 11px;
-        gap: 3px;
-    }
-
-    .show-more span {
-        font-size: 20px;
-    }
-
-
-    /* GALLERY */
-
-    .gallery-section {
-        width: 86%;
-    }
-
-    .gallery-labels {
-        font-size: 11px;
-        margin-bottom: 12px;
-    }
-
-    .gallery-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-auto-rows: auto;
-        grid-auto-flow: row;
-        align-items: start;
-        column-gap: 7px;
-        row-gap: 7px;
-    }
-
-    .gallery-column {
-        display: contents;
-    }
-
-    .gallery-grid .gallery-item {
-        display: block;
-        width: 100%;
-        min-width: 0;
-        height: auto;
-        margin: 0;
-        padding: 0;
-        align-self: start;
-        overflow: visible;
-    }
-
-    .gallery-grid .gallery-item img {
-        display: block;
-        width: 100%;
-        max-width: 100%;
-        height: auto;
-        object-fit: contain;
-        transform: none;
-    }
-
-    /* CANCEL DESKTOP PHOTO OFFSETS */
-
-    .gallery-grid .g1,
-    .gallery-grid .g2,
-    .gallery-grid .g3,
-    .gallery-grid .g4,
-    .gallery-grid .g5,
-    .gallery-grid .g6,
-    .gallery-grid .g7,
-    .gallery-grid .g8,
-    .gallery-grid .g9,
-    .gallery-grid .g10,
-    .gallery-grid .g11,
-    .gallery-grid .g12,
-    .gallery-grid .g13,
-    .gallery-grid .g14,
-    .gallery-grid .g15,
-    .gallery-grid .g16 {
-        grid-column: auto;
-        grid-row: auto;
-        order: initial;
-        width: 100%;
-        margin: 0;
-    }
-
-    .extra-gallery {
-        display: none;
-        margin-top: 7px;
-    }
-
-    .extra-gallery.visible {
-        display: grid;
-        animation: galleryAppear .45s ease both;
-    }
-
-    .gallery-controls {
-        padding-top: 20px;
-        gap: 25px;
-        font-size: 12px;
-    }
-
-
-    /* ABOUT */
-
-    .about {
-        margin-top: 55px;
-    }
-
-    .section-title {
-        font-size: clamp(42px, 11vw, 62px);
-        letter-spacing: -.055em;
-    }
-
-    .about-intro {
-        margin-top: 23px;
-        font-size: 10px;
-    }
-
-    .about-image {
-        width: 80%;
-        height: clamp(210px, 65vw, 320px);
-        margin-top: 15px;
-    }
-
-    .about-question {
-        width: 80%;
-        font-size: 10px;
-        margin-top: 0;
-    }
-
-
-    /* MOVING SECTION */
-
-    .moving-section {
-        margin-top: 75px;
-        margin-bottom: 65px;
-    }
-
-    .moving-heading {
-        font-size: clamp(23px, 5.7vw, 37px);
-        letter-spacing: -.045em;
-        margin-bottom: 25px;
-    }
-
-    .moving-layout {
-        grid-template-columns: minmax(0, 1fr)
-                             minmax(0, 1.5fr)
-                             minmax(0, 1fr);
-        gap: 7px;
-        height: clamp(430px, 115vw, 620px);
-    }
-
-    .text-track span {
-        font-size: clamp(18px, 5.2vw, 29px);
-        line-height: 1.12;
-        letter-spacing: -.04em;
-        padding-bottom: 35px;
-    }
-
-    .photo-track img {
-        width: 100%;
-        height: auto;
-        object-fit: contain;
-    }
-
-
-    /* CONTACTS */
-
-    .contacts {
-        margin-top: 70px;
-        padding-bottom: 60px;
-    }
-
-    .contacts-title {
-        font-size: clamp(43px, 11vw, 62px);
-        letter-spacing: -.055em;
-        margin-bottom: 22px;
-    }
-
-    .contacts-text {
-        font-size: 10ъъpx;
-        line-height: 1.15;
-    }
-
-    .contacts-text p {
-        margin-bottom: 14px;
-    }
-
-
-    /* VIEWER */
-
-    .viewer {
-        padding: 18px;
-    }
-
-    .viewer img {
-        max-width: 100%;
-        max-height: 82%;
-    }
-
-    .viewer-close {
-        top: 8px;
-        right: 10px;
-        font-size: 32px;
-    }
-
-    .viewer-prev {
-        left: 2px;
-        font-size: 30px;
-    }
-
-    .viewer-next {
-        right: 2px;
-        font-size: 30px;
-    }
-
-}
-
-
-/* =========================================
-   SMALL PHONES: UP TO 380px
-========================================= */
-
-@media (max-width: 380px) {
-
-    .header {
-        height: 43px;
-    }
-
-    .header-title {
-        top: 19px;
-        font-size: 34px;
-    }
-
-    .hero {
-        height: 225px;
-    }
-
-    .gallery-section {
-        width: 90%;
-    }
-
-    .gallery-grid {
-        column-gap: 5px;
-        row-gap: 5px;
-    }
-
-    .gallery-labels {
-        font-size: 10px;
-    }
-
-    .gallery-controls {
-        padding-top: 17px;
-        gap: 24px;
-        font-size: 11px;
-    }
-
-    .moving-heading {
-        font-size: 22px;
-    }
-
-    .moving-layout {
-        height: 390px;
-        gap: 5px;
-    }
-
-    .text-track span {
-        font-size: 17px;
-        padding-bottom: 28px;
-    }
-
-    .contacts-text {
-        font-size: 14px;
-    }
-
-}
-
-
-/* =========================================
-   LANDSCAPE PHONES
-========================================= */
-
-@media (max-height: 500px) and (max-width: 900px) {
-
-    .header {
-        height: 45px;
-    }
-
-    .header-title {
-        top: 19px;
-    }
-
-    .hero {
-        height: 75vh;
-    }
-
-    .moving-layout {
-        height: 420px;
-    }
-
-}
-
-
-/* =========================================
-   REDUCED MOTION
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    html {
-        scroll-behavior: auto;
-    }
-
-    .text-track,
-    .photo-track {
-        animation-duration: 60s;
-    }
-
-}
-
-/* =========================================
-   HERO BANNER — FLOATING TYPOGRAPHY
-========================================= */
-
-.hero-caption {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    overflow: visible;
-}
-
-.hero-caption span {
-    display: block;
-    will-change: transform;
-}
-
-/* Каждая строка движется по своей траектории */
-
-.hero-caption span:nth-child(1) {
-    animation: textFloatOne 8s ease-in-out infinite;
-}
-
-.hero-caption span:nth-child(2) {
-    animation: textFloatTwo 9s ease-in-out infinite;
-}
-
-.hero-caption span:nth-child(3) {
-    animation: textFloatThree 7.5s ease-in-out infinite;
-}
-
-.hero-caption span:nth-child(4) {
-    animation: textFloatFour 8.5s ease-in-out infinite;
-}
-
-@keyframes textFloatOne {
-    0%, 100% {
-        transform: translate3d(-12px, 0, 0) rotate(-1deg);
-    }
-    50% {
-        transform: translate3d(12px, -7px, 0) rotate(1deg);
-    }
-}
-
-@keyframes textFloatTwo {
-    0%, 100% {
-        transform: translate3d(10px, 0, 0) scale(1);
-    }
-    50% {
-        transform: translate3d(-14px, 5px, 0) scale(1.035);
-    }
-}
-
-@keyframes textFloatThree {
-    0%, 100% {
-        transform: translate3d(-8px, 0, 0) skewX(0deg);
-    }
-    50% {
-        transform: translate3d(15px, -5px, 0) skewX(-2deg);
-    }
-}
-
-@keyframes textFloatFour {
-    0%, 100% {
-        transform: translate3d(12px, 0, 0) rotate(1deg);
-    }
-    50% {
-        transform: translate3d(-10px, 7px, 0) rotate(-1deg);
-    }
-}
-
-/* На телефонах движение немного спокойнее */
-
-@media (max-width: 700px) {
-    .hero-caption {
-        gap: 1px;
-    }
-
-    .hero-caption span {
-        animation-duration: 10s !important;
-    }
-}
-
-/* Учитываем настройки уменьшения движения */
-
-@media (prefers-reduced-motion: reduce) {
-    .hero-caption span {
-        animation: none !important;
-    }
-}
-
-</style>
 </head>
 
 
 <body>
 
 
-<!-- =====================================
+    <!-- =====================================
      1. HERO
 ===================================== -->
 
-<header class="header" id="top">
+    <header class="header" id="top">
 
-    <nav class="header-nav">
-        <a href="#contacts">contacts</a>
-        <a href="#gallery">archive</a>
-    </nav>
+        <nav class="header-nav">
+            <a href="#contacts">contacts</a>
+            <a href="#gallery">archive</a>
+        </nav>
 
-    <h1 class="header-title">FALIBOVSKIY</h1>
+        <h1 class="header-title">FALIBOVSKIY</h1>
 
-</header>
-
-
-<section class="hero">
-
-    <img src="assets/hero.jpg" alt="Photography">
-<div class="hero-caption">
-    <span>perhaps you've</span>
-    <span>managed to find</span>
-    <span>YOURSELF in some</span>
-    <span>OBJECT?</span>
-</div>
-
-</section>
+    </header>
 
 
-<a class="show-more" href="#gallery">
-    show more
-    <span>∨</span>
-</a>
+    <section class="hero">
+
+        <img src="assets/hero.jpg" alt="Photography">
+        <div class="hero-caption">
+            <span>there is no</span>
+            <span>particular order.</span>
+            <span>no destination.</span>
+            <span>no correct way to look.</span>
+        </div>
+
+    </section>
+
+
+    <a class="show-more" href="#gallery">
+        show more
+        <span>∨</span>
+    </a>
 
 
 
-<!-- =====================================
+    <!-- =====================================
      2. GALLERY
      FIND / YOURSELF
 ===================================== -->
 
-<section class="gallery-section" id="gallery">
+    <section class="gallery-section" id="gallery">
 
-    <div class="gallery-labels">
-        <span>find</span>
-        <span>yourself</span>
-    </div>
-
-
-    <!-- MAIN PHOTOS -->
-
-    <div class="gallery-grid">
-        <div class="gallery-column column-left">
-            <div class="gallery-item g1"><img src="assets/2231231.jpg" alt="Photograph 1" loading="lazy"></div>
-            <div class="gallery-item g4"><img src="assets/3eva3xY7Mkb1D0AL9XF8T1gBcX70BnAEVilL0ZaTjCDNLXrxgqcTiZGe42PpyEf6GIudKFt2VxugbAYrxt7rDBDa.jpg" alt="Photograph 4" loading="lazy"></div>
-            
+        <div class="gallery-labels">
+            <span>find</span>
+            <span class="face">-‘๑’-</span>
+            <span>yourself</span>
         </div>
-        <div class="gallery-column column-center">
-            <div class="gallery-item g2"><img src="assets/DSC06671.jpg" alt="Photograph 2" loading="lazy"></div>
-            <div class="gallery-item g5"><img src="assets/DSC07584.jpg" alt="Photograph 5" loading="lazy"></div>
-            <div class="gallery-item g7"><img src="assets/DSC07615.png" alt="Photograph 7" loading="lazy"></div>
+
+
+        <!-- MAIN PHOTOS -->
+
+        <div class="gallery-grid">
+            <div class="gallery-column column-left">
+                <div class="gallery-item g1"><img src="assets/1.jpg" alt="Photograph 1" loading="lazy"></div>
+                <div class="gallery-item g4"><img src="assets/2.jpg" alt="Photograph 4" loading="lazy"></div>
+
+            </div>
+            <div class="gallery-column column-center">
+                <div class="gallery-item g2"><img src="assets/3.jpg" alt="Photograph 2" loading="lazy"></div>
+                <div class="gallery-item g5"><img src="assets/4.png" alt="Photograph 5" loading="lazy"></div>
+                <div class="gallery-item g7"><img src="assets/5.jpg" alt="Photograph 7" loading="lazy"></div>
+            </div>
+            <div class="gallery-column column-right">
+                <div class="gallery-item g3"><img src="assets/6.jpg" alt="Photograph 3" loading="lazy"></div>
+                <div class="gallery-item g8"><img src="assets/7.jpg" alt="Photograph 8" loading="lazy"></div>
+                <div class="gallery-item g3"><img src="assets/8.jpg" alt="Photograph 3" loading="lazy"></div>
+            </div>
         </div>
-        <div class="gallery-column column-right">
-            <div class="gallery-item g3"><img src="assets/DSC07636.jpg" alt="Photograph 3" loading="lazy"></div>
-            <div class="gallery-item g8"><img src="assets/DSC07643.jpg" alt="Photograph 8" loading="lazy"></div>
-             <div class="gallery-item g3"><img src="assets/DSC07636.jpg" alt="Photograph 3" loading="lazy"></div>
+
+        <!-- ADDITIONAL PHOTOS -->
+
+        <div class="gallery-grid extra-gallery" id="extraGallery">
+            <div class="gallery-column column-left">
+                <div class="gallery-item g9"><img src="assets/9.jpg" alt="Photograph 9" loading="lazy"></div>
+                <div class="gallery-item g12"><img src="assets/10.jpg" alt="Photograph 12" loading="lazy"></div>
+
+            </div>
+            <div class="gallery-column column-center">
+                <div class="gallery-item g10"><img src="assets/11.jpg" alt="Photograph 10" loading="lazy"></div>
+                <div class="gallery-item g13"><img src="assets/12.jpg" alt="Photograph 13" loading="lazy"></div>
+                <div class="gallery-item g16"><img src="assets/13.jpg" alt="Photograph 16" loading="lazy"></div>
+            </div>
+            <div class="gallery-column column-right">
+                <div class="gallery-item g11"><img src="assets/14.jpg" alt="Photograph 11" loading="lazy"></div>
+                <div class="gallery-item g14"><img src="assets/15.jpg" alt="Photograph 14" loading="lazy"></div>
+                <div class="gallery-item g3"><img src="assets/16.png" alt="Photograph 3" loading="lazy"></div>
+            </div>
+            <div class="gallery-column column-left">
+                <div class="gallery-item g9"><img src="assets/17.png" alt="Photograph 9" loading="lazy"></div>
+                <div class="gallery-item g12"><img src="assets/18.jpg" alt="Photograph 12" loading="lazy"></div>
+
+            </div>
+            <div class="gallery-column column-center">
+                <div class="gallery-item g10"><img src="assets/19.jpg" alt="Photograph 10" loading="lazy"></div>
+                <div class="gallery-item g13"><img src="assets/20.png" alt="Photograph 13" loading="lazy"></div>
+                <div class="gallery-item g16"><img src="assets/21.jpg" alt="Photograph 16" loading="lazy"></div>
+            </div>
+            <div class="gallery-column column-right">
+                <div class="gallery-item g11"><img src="assets/22.jpg" alt="Photograph 11" loading="lazy"></div>
+                <div class="gallery-item g14"><img src="assets/23.jpg" alt="Photograph 14" loading="lazy"></div>
+                <div class="gallery-item g3"><img src="assets/16.png" alt="Photograph 3" loading="lazy"></div>
+            </div>
         </div>
-    </div>
+        <div class="gallery-grid extra-gallery" id="extraGallery">
 
-    <!-- ADDITIONAL PHOTOS -->
-
-    <div class="gallery-grid extra-gallery" id="extraGallery">
-        <div class="gallery-column column-left">
-            <div class="gallery-item g9"><img src="assets/DSCF0230.jpg" alt="Photograph 9" loading="lazy"></div>
-            <div class="gallery-item g12"><img src="assets/DSCF0268.jpg" alt="Photograph 12" loading="lazy"></div>
-            
         </div>
-        <div class="gallery-column column-center">
-            <div class="gallery-item g10"><img src="assets/DSCF0592.png" alt="Photograph 10" loading="lazy"></div>
-            <div class="gallery-item g13"><img src="assets/DSCF0654.jpg" alt="Photograph 13" loading="lazy"></div>
-            <div class="gallery-item g16"><img src="assets/DSCF0790.jpg" alt="Photograph 16" loading="lazy"></div>
+
+        <!-- SHOW ALL / HIDE -->
+
+        <div class="gallery-controls">
+
+            <button id="showAll">
+                show all ↓
+            </button>
+
+            <button id="hideAll" hidden>
+                hide ↑
+            </button>
+
         </div>
-        <div class="gallery-column column-right">
-            <div class="gallery-item g11"><img src="assets/DSCF0960.png" alt="Photograph 11" loading="lazy"></div>
-            <div class="gallery-item g14"><img src="assets/MT3_2422.jpg" alt="Photograph 14" loading="lazy"></div>
-             <div class="gallery-item g3"><img src="assets/DSC07636.jpg" alt="Photograph 3" loading="lazy"></div>
-        </div>
-    </div>
 
-    <!-- SHOW ALL / HIDE -->
-
-    <div class="gallery-controls">
-
-        <button id="showAll">
-            show all ↓
-        </button>
-
-        <button id="hideAll" hidden>
-            hide ↑
-        </button>
-
-    </div>
-
-</section>
+    </section>
 
 
 
-<!-- =====================================
+    <!-- =====================================
      3. ABOUT
 ===================================== -->
 
-<section class="about" id="about">
+    <section class="about" id="about">
 
-    <h2 class="section-title">
-        about (&gt;｡⌕)
-    </h2>
-
-
-    <div class="about-intro">
-        hi.<br>
-        glad to see you here. +++<br>
-        my name is *****. I take photographs.
-    </div>
+        <h2 class="section-title">
+            continuation (＞。⌦)
+        </h2>
 
 
-    <div class="about-image">
-        <img src="assets/about.png" alt="About photograph">
-    </div>
+        <div class="about-intro">
+            I like things that don't seem to belong. <br> places that feel slightly familiar. objects that have
+            forgotten their purpose. <br>
+            you have seen this before. probably.
+        </div>
 
 
-    <div class="about-question">
-        what do you feel?<br>
-        perhaps you've managed to find<br>
-        YOURSELF in some OBJECT?<br>
-        write to me (гиперссылка) if you FELT<br>
-        something. I'll be nearby.
-    </div>
-
-</section>
+        <div class="about-image">
+            <img src="assets/about.png" alt="About photograph">
+        </div>
 
 
+        <div class="about-question">
+            what do you feel?<br>
+            perhaps you've managed to find<br>
+            YOURSELF in some OBJECT?<br>
+            write to me if you FELT<br>
+            something. I'll be nearby.
+        </div>
 
-<!-- =====================================
+    </section>
+
+
+
+    <!-- =====================================
      4. YOU ONLY SEE WHAT YOU SEE
 ===================================== -->
 
-<section class="moving-section" id="moving">
+    <section class="moving-section" id="moving">
 
-    <h2 class="moving-heading">
-        YOU ONLY SEE WHAT YOU<br>
-        SEE : ‡ || ➤
-    </h2>
-
-
-    <div class="moving-layout">
+        <h2 class="moving-heading">
+            YOU ONLY SEE WHAT YOU<br>
+            SEE : ‡ || ➤
+        </h2>
 
 
-        <!-- LEFT MOVING TEXT -->
-
-        <div class="text-window">
-
-            <div class="text-track">
-
-                <span>
-                    hi.<br>
-                    glad<br>
-                    to see<br>
-                    you<br>
-                    here. +<br>
-                    ++<br>
-                    my<br>
-                    name<br>
-                    is<br>
-                    *****. I<br>
-                    take<br>
-                    photo<br>
-                    graph<br>
-                    s.
-                </span>
-
-                <span>
-                    hi.<br>
-                    glad<br>
-                    to see<br>
-                    you<br>
-                    here. +<br>
-                    ++<br>
-                    my<br>
-                    name<br>
-                    is<br>
-                    *****. I<br>
-                    take<br>
-                    photo<br>
-                    graph<br>
-                    s.
-                </span>
-
-            </div>
-
-        </div>
+        <div class="moving-layout">
 
 
-        <!-- CENTER MOVING PHOTOS -->
+            <!-- LEFT MOVING TEXT -->
 
-        <div class="photo-window">
+            <div class="text-window">
 
-            <div class="photo-track">
+                <div class="text-track">
 
-                <img src="assets/2231231.jpg" alt="">
-                <img src="assets/3eva3xY7Mkb1D0AL9XF8T1gBcX70BnAEVilL0ZaTjCDNLXrxgqcTiZGe42PpyEf6GIudKFt2VxugbAYrxt7rDBDa.jpg" alt="">
-                <img src="assets/DSC06668.jpg" alt="">
-                <img src="assets/DSC06671.jpg" alt="">
-                <img src="assets/DSC07584.jpg" alt="">
-                <img src="assets/DSC07615.png" alt="">
-                <img src="assets/DSC07636.jpg" alt="">
-                <img src="assets/DSC07636.jpg" alt="">
+                    <span>
+                        you <br>
+                        have <br>
+                        seen <br>
+                        this <br>
+                        before. <br>
+                        probably. <br>
+                        you <br>
+                        can <br>
+                        stay <br>
+                        for <br>
+                        a <br>
+                        while. <br>
+                        you <br>
+                        can <br>
+                        leave <br>
+                        immediately. <br>
 
-                <!-- DUPLICATED FOR INFINITE MOVEMENT -->
+                    </span>
 
-                <img src="assets/2231231.jpg" alt="">
-                <img src="assets/3eva3xY7Mkb1D0AL9XF8T1gBcX70BnAEVilL0ZaTjCDNLXrxgqcTiZGe42PpyEf6GIudKFt2VxugbAYrxt7rDBDa.jpg" alt="">
-                <img src="assets/DSC06668.jpg" alt="">
-                <img src="assets/DSC06671.jpg" alt="">
-                <img src="assets/DSC07584.jpg" alt="">
-                <img src="assets/DSC07615.png" alt="">
-                <img src="assets/DSC07636.jpg" alt="">
-                <img src="assets/DSC07636.jpg" alt="">
+                    <span>
+                        you <br>
+                        have <br>
+                        seen <br>
+                        this <br>
+                        before. <br>
+                        probably. <br>
+                        you <br>
+                        can <br>
+                        stay <br>
+                        for <br>
+                        a <br>
+                        while. <br>
+                        you <br>
+                        can <br>
+                        leave <br>
+                        immediately. <br>
+
+                    </span>
+
+                </div>
 
             </div>
 
-        </div>
+
+            <!-- CENTER MOVING PHOTOS -->
+
+            <div class="photo-window">
+
+                <div class="photo-track">
+
+                    <img src="assets/1.jpg" alt="">
+                    <img src="assets/2.jpg" alt="">
+                    <img src="assets/3.jpg" alt="">
+                    <img src="assets/4.png" alt="">
+                    <img src="assets/5.jpg" alt="">
+                    <img src="assets/6.jpg" alt="">
+                    <img src="assets/7.jpg" alt="">
+                    <img src="assets/8.jpg" alt="">
+
+                    <!-- DUPLICATED FOR INFINITE MOVEMENT -->
+
+                    <img src="assets/9.jpg" alt="">
+                    <img src="assets/10.jpg" alt="">
+                    <img src="assets/11.jpg" alt="">
+                    <img src="assets/12.jpg" alt="">
+                    <img src="assets/13.jpg" alt="">
+                    <img src="assets/14.jpg" alt="">
+                    <img src="assets/15.jpg" alt="">
+                    <img src="assets/16.png" alt="">
+                    <img src="assets/17.jpg" alt="">
+                    <img src="assets/18.jpg" alt="">
+                    <img src="assets/19.jpg" alt="">
+                    <img src="assets/20.jpg" alt="">
+                    <img src="assets/21.jpg" alt="">
+                    <img src="assets/22.jpg" alt="">
+                    <img src="assets/23.jpg" alt="">
 
 
-        <!-- RIGHT MOVING TEXT -->
-
-        <div class="text-window right">
-
-            <div class="text-track">
-
-                <span>
-                    hi.<br>
-                    glad<br>
-                    to see<br>
-                    you<br>
-                    here. +<br>
-                    ++<br>
-                    my<br>
-                    name<br>
-                    is<br>
-                    *****. I<br>
-                    take<br>
-                    photo<br>
-                    graph<br>
-                    s.
-                </span>
-
-                <span>
-                    hi.<br>
-                    glad<br>
-                    to see<br>
-                    you<br>
-                    here. +<br>
-                    ++<br>
-                    my<br>
-                    name<br>
-                    is<br>
-                    *****. I<br>
-                    take<br>
-                    photo<br>
-                    graph<br>
-                    s.
-                </span>
+                </div>
 
             </div>
 
+
+            <!-- RIGHT MOVING TEXT -->
+
+            <div class="text-window right">
+
+                <div class="text-track">
+                    <span> you <br>
+                        can <br>
+                        stay <br>
+                        for <br>
+                        a <br>
+                        while. <br>
+                        you <br>
+                        can <br>
+                        leave <br>
+                        immediately. <br>
+                        you <br>
+                        have <br>
+                        seen <br>
+                        this <br>
+                        before. <br>
+                        probably. <br>
+
+
+                    </span>
+
+                    <span> you <br>
+                        can <br>
+                        stay <br>
+                        for <br>
+                        a <br>
+                        while. <br>
+                        you <br>
+                        can <br>
+                        leave <br>
+                        immediately. <br>
+                        you <br>
+                        have <br>
+                        seen <br>
+                        this <br>
+                        before. <br>
+                        probably. <br>
+
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
         </div>
 
-
-    </div>
-
-</section>
+    </section>
 
 
 
-<!-- =====================================
+    <!-- =====================================
      5. CONTACTS
 ===================================== -->
 
-<footer class="contacts" id="contacts">
+    <footer class="contacts" id="contacts">
 
-    <h2 class="contacts-title">
-        contacts ˚｡
-    </h2>
+        <h2 class="contacts-title">
+            contacts ⋆˚｡⋆
+        </h2>
 
 
-    <div class="contacts-text">
+       <div class="contacts-text">
+    <p>
+        glad to see you here. +++ <br>
+        my name is *****. <br>
+        get in touch. I’d be happy to chat. <br>
+        my
+    </p>
 
-        <p>
-            hi.<br>
-            glad to see you here. +++<br>
-            my name is *****. I take photographs.
-        </p>
+    <div class="social-links">
+        <a class="social-link" href="https://t.me/xllnbnz" target="_blank">
+            <img src="assets/telegram_icon_136124.png" alt="Telegram">
+            <span>telegram</span>
+        </a>
 
-        <p>
-            what do you feel?<br>
-            perhaps you've managed to find YOURSELF in some OBJECT?<br>
-            write to me (гиперссылка) if you FELT something. I'll be nearby.
-        </p>
-
-        <p>
-            *****'s distinctive traits:<br>
-            0 location: russia - kazan<br>
-            0 within the frames, certain objects acquire a sense of agency,<br>
-            thanks to a canon (сделать гиперссылку) camera<br>
-            0 open to collaboration — to joint explorations, research,<br>
-            and even stagnation
-        </p>
-
+        <a class="social-link" href="https://www.instagram.com/falibovskiiy?lqvp=MXNpcDc3c3V2cWY2Zg==" target="_blank">
+            <img src="assets/instagram_f_icon-icons.com_65485.png" alt="Instagram">
+            <span>Instagram</span>
+        </a>
     </div>
 
-</footer>
+    <p>
+        () location: kazan, russia <br>
+        () occupation: observing things that might otherwise go unnoticed <br>
+        () equipment: a canon camera <br>
+        () interests: objects, spaces, coincidences, visual research, unexpected connections <br>
+        () available for collaborations, joint explorations, research and stagnation <br>
+        () current status: somewhere nearby
+    </p>
+</div>
+
+    </footer>
 
 
 
-<!-- =====================================
+    <!-- =====================================
      FULLSCREEN VIEWER
 ===================================== -->
 
-<div class="viewer" id="viewer">
+    <div class="viewer" id="viewer">
 
-    <button class="viewer-close" id="viewerClose">
-        ×
-    </button>
+        <button class="viewer-close" id="viewerClose">
+            ×
+        </button>
 
-    <button class="viewer-prev" id="viewerPrev">
-        ‹
-    </button>
+        <button class="viewer-prev" id="viewerPrev">
+            ‹
+        </button>
 
-    <img id="viewerImage" src="" alt="">
+        <img id="viewerImage" src="" alt="">
 
-    <button class="viewer-next" id="viewerNext">
-        ›
-    </button>
+        <button class="viewer-next" id="viewerNext">
+            ›
+        </button>
 
-    <div class="viewer-counter" id="viewerCounter"></div>
+        <div class="viewer-counter" id="viewerCounter"></div>
 
-</div>
+    </div>
 
 
 
-<!-- =====================================
+    <!-- =====================================
      JAVASCRIPT
 ===================================== -->
 
-<script>
-
-/* =====================================
-   SHOW ALL / HIDE
-===================================== */
-
-const extraGallery = document.getElementById('extraGallery');
-
-const showAll = document.getElementById('showAll');
-
-const hideAll = document.getElementById('hideAll');
-
-
-showAll.addEventListener('click', () => {
-
-    extraGallery.classList.add('visible');
-
-    showAll.hidden = true;
-
-    hideAll.hidden = false;
-
-});
-
-
-hideAll.addEventListener('click', () => {
-
-    extraGallery.classList.remove('visible');
-
-    showAll.hidden = false;
-
-    hideAll.hidden = true;
-
-    document.getElementById('gallery').scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-    });
-
-});
-
-
-/* =====================================
-   PHOTO VIEWER
-===================================== */
-
-const viewer = document.getElementById('viewer');
-
-const viewerImage = document.getElementById('viewerImage');
-
-const viewerCounter = document.getElementById('viewerCounter');
-
-const viewerClose = document.getElementById('viewerClose');
-
-const viewerPrev = document.getElementById('viewerPrev');
-
-const viewerNext = document.getElementById('viewerNext');
-
-
-let currentIndex = 0;
-
-let allPhotos = [];
-
-
-/* GET UNIQUE PHOTOS */
-
-function collectPhotos() {
-
-    const images = Array.from(
-
-        document.querySelectorAll(
-            '.hero img, .gallery-section img, .about-image img, .photo-track img'
-        )
-
-    );
-
-    const seen = new Set();
-
-    allPhotos = images.filter(img => {
-
-        const source = img.currentSrc || img.src;
-
-        if (!source || seen.has(source)) return false;
-
-        seen.add(source);
-
-        return true;
-
-    });
-
-}
-
-
-/* OPEN VIEWER */
-
-function openViewer(image) {
-
-    collectPhotos();
-
-    const source = image.currentSrc || image.src;
-
-    currentIndex = allPhotos.findIndex(img =>
-        (img.currentSrc || img.src) === source
-    );
-
-    if (currentIndex === -1) return;
-
-    updateViewer();
-
-    viewer.classList.add('active');
-
-    document.body.style.overflow = 'hidden';
-
-}
-
-
-/* UPDATE IMAGE */
-
-function updateViewer() {
-
-    const image = allPhotos[currentIndex];
-
-    viewerImage.src = image.currentSrc || image.src;
-
-    viewerCounter.textContent =
-        (currentIndex + 1) + ' / ' + allPhotos.length;
-
-}
-
-
-/* CLOSE VIEWER */
-
-function closeViewer() {
-
-    viewer.classList.remove('active');
-
-    document.body.style.overflow = '';
-
-}
-
-
-/* NEXT IMAGE */
-
-function nextPhoto() {
-
-    currentIndex = (currentIndex + 1) % allPhotos.length;
-
-    updateViewer();
-
-}
-
-
-/* PREVIOUS IMAGE */
-
-function prevPhoto() {
-
-    currentIndex =
-        (currentIndex - 1 + allPhotos.length) % allPhotos.length;
-
-    updateViewer();
-
-}
-
-
-/* CLICK ON PHOTO */
-
-document.addEventListener('click', (e) => {
-
-    const image = e.target.closest(
-        '.hero img, .gallery-section img, .about-image img, .photo-track img'
-    );
-
-    if (image) {
-
-        openViewer(image);
-
-    }
-
-});
-
-
-/* VIEWER CONTROLS */
-
-viewerClose.addEventListener('click', closeViewer);
-
-viewerNext.addEventListener('click', nextPhoto);
-
-viewerPrev.addEventListener('click', prevPhoto);
-
-
-/* CLICK OUTSIDE */
-
-viewer.addEventListener('click', (e) => {
-
-    if (e.target === viewer) {
-
-        closeViewer();
-
-    }
-
-});
-
-
-/* KEYBOARD */
-
-document.addEventListener('keydown', (e) => {
-
-    if (!viewer.classList.contains('active')) return;
-
-    if (e.key === 'Escape') closeViewer();
-
-    if (e.key === 'ArrowRight') nextPhoto();
-
-    if (e.key === 'ArrowLeft') prevPhoto();
-
-});
-
-
-/* MOBILE SWIPE */
-
-let touchStart = 0;
-
-viewer.addEventListener('touchstart', (e) => {
-
-    touchStart = e.touches[0].clientX;
-
-}, { passive: true });
-
-
-viewer.addEventListener('touchend', (e) => {
-
-    const difference =
-        e.changedTouches[0].clientX - touchStart;
-
-    if (Math.abs(difference) < 50) return;
-
-    if (difference < 0) nextPhoto();
-
-    else prevPhoto();
-
-}, { passive: true });
-
-
-</script>
-
+    <script src="script.js"></script>
 </body>
+
 </html>
